@@ -6,7 +6,7 @@ export const DEFAULT_NUMERIC_CELL_PATTERN =
 
 /** 默认排除数值右对齐的标识类表头（如 ID、编号、工号、年份、日期等） */
 export const DEFAULT_ID_HEADER_PATTERN =
-  /(?:^id$|_id$|编号|工号|编码|年份|年度|月份|日期|phone|tel|code$)/iu;
+  /(?:(?<![a-z])id$|编号|工号|编码|年份|年度|月份|日期|phone|tel|code$)/iu;
 
 /** 判断单行是否可能是 GFM Markdown 表格行（必须含至少一个管道符） */
 export function isTableLine(line: string): boolean {
