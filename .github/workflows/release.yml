@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Verify and pack release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: pnpm
+      - name: Check annotated release tag and CHANGELOG
+        run: |
+          test "$(git cat-file -t "$GITHUB_REF")" = tag
+          git merge-base --is-ancestor "HEAD" origin/main
+          mkdir -p "$RUNNER_TEMP/markdown-stream-release"
+          node .github/scripts/release-check.mjs "$GITHUB_REF_NAME" "$RUNNER_TEMP/markdown-stream-release/release-notes.md"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run verify
+      - name: Pack and smoke test the npm tarball
+        run: |
+          pnpm pack --out "$RUNNER_TEMP/markdown-stream-release/markdown-stream.tgz"
+          node .github/scripts/check-tarball.mjs "$RUNNER_TEMP/markdown-stream-release/markdown-stream.tgz"
+          shasum -a 512 "$RUNNER_TEMP/markdown-stream-release/markdown-stream.tgz" > "$RUNNER_TEMP/markdown-stream-release/SHA512SUMS.txt"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: markdown-stream-${{ github.ref_name }}
+          path: ${{ runner.temp }}/markdown-stream-release/
+          if-no-files-found: error
+
+  github-release:
+    name: Publish GitHub Release
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: markdown-stream-${{ github.ref_name }}
+          path: release
+      - name: Create verified GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "markdown-stream $GITHUB_REF_NAME" --notes-file release/release-notes.md \
+            release/*.tgz release/SHA512SUMS.txt

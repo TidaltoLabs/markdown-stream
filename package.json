@@ -1,0 +1,59 @@
+{
+  "name": "@tidaltolabs/markdown-stream",
+  "version": "0.1.0",
+  "description": "框架无关的 Markdown 流式增量分块、尾部语法防闪烁修补与可扩展自定义围栏渲染引擎",
+  "license": "Apache-2.0",
+  "author": "TidaltoLabs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TidaltoLabs/markdown-stream.git"
+  },
+  "homepage": "https://github.com/TidaltoLabs/markdown-stream#readme",
+  "bugs": {
+    "url": "https://github.com/TidaltoLabs/markdown-stream/issues"
+  },
+  "keywords": [
+    "markdown",
+    "streaming",
+    "ai-agent",
+    "sse",
+    "incremental-render",
+    "custom-fence",
+    "mermaid",
+    "echarts"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.5.0",
+  "scripts": {
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc -p tsconfig.json --noEmit --pretty false && tsc -p tests/types/tsconfig.json --pretty false",
+    "verify": "pnpm run typecheck && pnpm run test:coverage && pnpm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.10"
+  }
+}

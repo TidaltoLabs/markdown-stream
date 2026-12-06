@@ -1,0 +1,20 @@
+@tidaltolabs/markdown-stream
+Copyright 2026 TidaltoLabs
+
+This product includes software developed by TidaltoLabs and contributors.
+
+The original project code and documentation are licensed under the Apache
+License, Version 2.0 (see LICENSE).
+
+## 第三方依赖
+
+本包保持零运行时第三方依赖（dependencies 为空）。
+
+开发依赖（devDependencies，不进入发布产物）：
+
+- @types/node — MIT License
+- @vitest/coverage-v8 — MIT License
+- typescript — Apache License 2.0
+- vitest — MIT License
+
+具体版本以 package.json 与 pnpm-lock.yaml 为准。
