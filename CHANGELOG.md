@@ -9,6 +9,13 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.2.0] - 2026-12-11
+
+### 新增
+- 新增框架无关的高阶富流式分段解析入口 `parseRichStreamSegments()` 与 `DEFAULT_AGENT_FENCE_CLASSIFIERS`、`DEFAULT_AGENT_ANCHOR_MATCHERS`
+- 统一拆解普通 Markdown 文本（`markdown`）、ECharts（`echarts`）、Mermaid/mmd（`mermaid`）、结构化 GFM 表格（`table`，含 `headers`/`alignments`/`rows`）、自定义围栏（`custom_fence`）及 `[[chart:<id>]]`、`[[artifact:<type>:<id>]]` 锚点（`anchor`），同步补齐流式半截防闪烁能力
+- 新增 GitHub Actions OIDC npm Trusted Publishing 自动化发布任务（附带 `--provenance` 溯源签名）
+
 ## [0.1.0] - 2026-12-06
 
 ### 新增

@@ -3,6 +3,11 @@ export { fnv1aHash } from "./hash.js";
 export { parseFenceInfo } from "./info-parser.js";
 export { createStreamingMarkdownPipeline } from "./pipeline.js";
 export { remendStreamingMarkdown } from "./remend.js";
+export {
+  DEFAULT_AGENT_ANCHOR_MATCHERS,
+  DEFAULT_AGENT_FENCE_CLASSIFIERS,
+  parseRichStreamSegments,
+} from "./rich-segments.js";
 export { splitStreamingMarkdown } from "./splitter.js";
 export {
   DEFAULT_ID_HEADER_PATTERN,
@@ -30,6 +35,14 @@ export type {
   RenderedMarkdownSegment,
   RenderedStreamSegment,
   ResolvedFenceMatch,
+  RichAnchorSegment,
+  RichCustomFenceSegment,
+  RichEchartsSegment,
+  RichMarkdownSegment,
+  RichMermaidSegment,
+  RichStreamParseOptions,
+  RichStreamSegment,
+  RichTableSegment,
   SegmentStatus,
   SplitStreamingOptions,
   StreamSegment,

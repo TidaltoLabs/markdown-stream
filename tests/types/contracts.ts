@@ -2,12 +2,14 @@ import type {
   FenceRegistry,
   FenceStreamSegment,
   RenderedStreamSegment,
+  RichStreamSegment,
   StreamingMarkdownPipeline,
 } from "../../src/index.js";
 import {
   createFenceRegistry,
   createStreamingMarkdownPipeline,
   defineCustomFence,
+  parseRichStreamSegments,
   splitStreamingMarkdown,
 } from "../../src/index.js";
 
@@ -41,3 +43,9 @@ const pipe: StreamingMarkdownPipeline = createStreamingMarkdownPipeline({
 });
 const rendered: RenderedStreamSegment[] = pipe.process("# Title", false);
 void rendered;
+
+const rich: RichStreamSegment[] = parseRichStreamSegments("# Title\n\n[[chart:c1]]", {
+  isStreaming: false,
+  extractTables: true,
+});
+void rich;

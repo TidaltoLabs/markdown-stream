@@ -72,3 +72,13 @@ pnpm run test:coverage  # vitest 逐文件 100% 覆盖率门禁
 pnpm run build          # 产出 ESM JS 与 .d.ts 声明
 pnpm run verify         # 依次执行以上三项全量门禁
 ```
+
+## 高阶富流式解析 (`parseRichStreamSegments`, 0.2.0+)
+
+当宿主不直接对接 `markdown-it` HTML 管线（如 React/Vue 分组件渲染、Canvas 交互或拆分结构化表格）时，可直接调用 `parseRichStreamSegments(source, { isStreaming })` 一次性产出强类型片段数组（覆盖 `markdown` / `echarts` / `mermaid` / `table` / `anchor` / `custom_fence`）：
+
+```ts
+import { parseRichStreamSegments } from "@tidaltolabs/markdown-stream";
+
+const richSegments = parseRichStreamSegments(sseFullText, { isStreaming: true });
+```

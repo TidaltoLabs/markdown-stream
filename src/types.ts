@@ -257,3 +257,103 @@ export interface StreamingMarkdownPipeline {
   /** 返回缓存命中与容量统计 */
   getStats: () => PipelineStats;
 }
+
+/** 富流式分段解析器配置项 */
+export interface RichStreamParseOptions {
+  /** 当前内容是否仍在流式输出（默认 false） */
+  isStreaming?: boolean;
+  /** 是否将 GFM 表格提取为独立结构化分段（默认 true） */
+  extractTables?: boolean;
+  /** 围栏拆出策略（默认 'extract-matched-only'，普通代码块保留在 markdown 段内） */
+  fenceStrategy?: "extract-all" | "extract-matched-only";
+  /** 额外注册的自定义围栏分类器 */
+  customFences?: readonly CustomFenceDefinition[];
+  /** 额外追加的行级锚点匹配器 */
+  extraAnchorMatchers?: readonly AnchorMatcher[];
+  /** 尾部未闭合语法修补配置，设为 false 则禁用 */
+  remend?: false | RemendOptions;
+}
+
+/** 富流式分段：普通 Markdown 文本段 */
+export interface RichMarkdownSegment extends StreamSegmentBase {
+  type: "markdown";
+  /** 经流式修补后的待渲染 Markdown 原文 */
+  renderSource: string;
+}
+
+/** 富流式分段：ECharts 图表围栏 */
+export interface RichEchartsSegment extends StreamSegmentBase {
+  type: "echarts";
+  /** 图表围栏体源码 */
+  code: string;
+  /** 是否检测到闭合围栏行 */
+  closed: boolean;
+  /** 围栏头 info 字符串 */
+  info: string;
+  /** 解析出的围栏附加参数 */
+  meta: FenceInfoMeta;
+}
+
+/** 富流式分段：Mermaid / mmd 结构图围栏 */
+export interface RichMermaidSegment extends StreamSegmentBase {
+  type: "mermaid";
+  /** 结构图源码 */
+  code: string;
+  /** 是否检测到闭合围栏行 */
+  closed: boolean;
+  /** 围栏头 info 字符串 */
+  info: string;
+  /** 解析出的围栏附加参数 */
+  meta: FenceInfoMeta;
+}
+
+/** 富流式分段：扩展自定义围栏或通用代码块 */
+export interface RichCustomFenceSegment<TData = unknown> extends StreamSegmentBase {
+  type: "custom_fence";
+  /** 自定义围栏分类标识（未命中预设或自定义规则时为 'code'） */
+  fenceKind: string;
+  /** 原始小写语言标识 */
+  lang: string;
+  /** 围栏体正文 */
+  code: string;
+  /** 是否检测到闭合围栏行 */
+  closed: boolean;
+  /** 围栏头 info 字符串 */
+  info: string;
+  /** 解析出的围栏附加参数 */
+  meta: FenceInfoMeta;
+  /** 自定义 parse 钩子产出的结构化数据 */
+  parsed?: TData;
+  /** 当自定义 parse 钩子抛出异常时的错误摘要 */
+  parseError?: string;
+}
+
+/** 富流式分段：结构化 GFM 表格 */
+export interface RichTableSegment extends StreamSegmentBase {
+  type: "table";
+  headers: string[];
+  alignments: TableAlign[];
+  rows: string[][];
+}
+
+/** 富流式分段：原位交付物或图表引用锚点 */
+export interface RichAnchorSegment extends StreamSegmentBase {
+  type: "anchor";
+  /** 锚点语义类型（'chart'、'artifact' 或扩展类型） */
+  anchorKind: "chart" | "artifact" | (string & {});
+  /** 当 anchorKind === 'artifact' 时的交付物子类型（如 'canvas'、'code_diff'） */
+  artifactType?: string;
+  /** 锚点引用的目标标识 */
+  targetId: string;
+  /** 锚点附带的键值参数 */
+  params: Record<string, string>;
+}
+
+/** 框架无关的富流式分段联合类型 */
+export type RichStreamSegment =
+  | RichMarkdownSegment
+  | RichEchartsSegment
+  | RichMermaidSegment
+  | RichCustomFenceSegment
+  | RichTableSegment
+  | RichAnchorSegment;
