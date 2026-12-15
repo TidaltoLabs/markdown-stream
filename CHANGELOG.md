@@ -9,6 +9,10 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.6.0] - 2026-12-15
+
+- 随 `markdown-kit` 全生态锁步统一升级版本号至 `0.6.0`（无接口破坏性变更）。
+
 ## [0.2.0] - 2026-12-11
 
 ### 新增
