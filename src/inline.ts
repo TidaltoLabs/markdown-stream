@@ -33,6 +33,10 @@ export interface NoWrapColumnsOptions {
   maxVisualWidth?: number;
   /** 参与测量的最大样本行数（默认 50） */
   maxSampleRows?: number;
+  /** 各列对齐方向（提供时 `right` 右对齐数值列默认不折行） */
+  alignments?: ReadonlyArray<"left" | "center" | "right" | null | undefined>;
+  /** 为 true 时仅当表中至少存在一列超宽列时才锁定短列，避免窄表全部锁死 */
+  onlyWhenWideColumnExists?: boolean;
 }
 
 const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/u;
@@ -58,10 +62,13 @@ export function isSafeInlineHref(href: string): boolean {
   if (!trimmed || CONTROL_CHAR_RE.test(trimmed)) {
     return false;
   }
+  const lower = trimmed.toLowerCase();
   if (
     trimmed.startsWith("//") ||
     trimmed.startsWith("/\\") ||
     trimmed.startsWith("\\") ||
+    lower.startsWith("/%5c") ||
+    lower.startsWith("%5c") ||
     /[<>"']/u.test(trimmed)
   ) {
     return false;
@@ -274,21 +281,33 @@ export function computeNoWrapColumns(
   const maxSampleRows = Math.max(0, options.maxSampleRows ?? 50);
   const sampleRows = rows.slice(0, maxSampleRows);
 
-  return headers.map((header, colIdx) => {
+  const colMetrics = headers.map((header, colIdx) => {
     let maxW = measureVisualWidth(stripInlineMarkdown(header).trim());
-    if (maxW > maxVisualWidth) {
-      return false;
-    }
-    for (const row of sampleRows) {
-      const cell = stripInlineMarkdown(row[colIdx] ?? "").trim();
-      const w = measureVisualWidth(cell);
-      if (w > maxVisualWidth) {
-        return false;
+    let exceedsWidth = maxW > maxVisualWidth;
+    if (!exceedsWidth) {
+      for (const row of sampleRows) {
+        const cell = stripInlineMarkdown(row[colIdx] ?? "").trim();
+        const w = measureVisualWidth(cell);
+        if (w > maxW) {
+          maxW = w;
+        }
+        if (w > maxVisualWidth) {
+          exceedsWidth = true;
+          break;
+        }
       }
-      if (w > maxW) {
-        maxW = w;
-      }
     }
-    return maxW > 0;
+    return { maxW, exceedsWidth };
+  });
+
+  if (options.onlyWhenWideColumnExists && !colMetrics.some((m) => m.exceedsWidth)) {
+    return headers.map(() => false);
+  }
+
+  return colMetrics.map((m, colIdx) => {
+    if (options.alignments?.[colIdx] === "right") {
+      return true;
+    }
+    return !m.exceedsWidth && m.maxW > 0;
   });
 }

@@ -9,6 +9,11 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.7.2] - 2026-12-17
+
+- `isSafeInlineHref` 补拦 `/%5c` 与 `%5c`（大小写不敏感）URL 编码反斜杠协议相对路径绕过；
+- `computeNoWrapColumns` 新增 `alignments`（右对齐数值列默认不折行）与 `onlyWhenWideColumnExists`（窄表不全部锁死），并在表头超宽时跳过无效样本行扫描。
+
 ## [0.7.1] - 2026-12-17
 
 - `parseInlineTokens` 默认拦截 `javascript:` / `data:` / `vbscript:` 等危险协议并支持 URL 平衡括号匹配，同时允许自定义 `validateHref`；

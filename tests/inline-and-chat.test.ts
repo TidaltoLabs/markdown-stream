@@ -51,6 +51,11 @@ describe("inline.ts 行内解析、安全链接校验、剥离与表格列分析
     expect(isSafeInlineHref("#section-1")).toBe(true);
     expect(isSafeInlineHref("/reports/1")).toBe(true);
     expect(isSafeInlineHref("\\\\unc\\share")).toBe(false);
+    expect(isSafeInlineHref("/%5cevil.com")).toBe(false);
+    expect(isSafeInlineHref("/%5Cevil.com")).toBe(false);
+    expect(isSafeInlineHref("%5cevil.com")).toBe(false);
+    expect(isSafeInlineHref("%5Cevil.com")).toBe(false);
+    expect(isSafeInlineHref("/search?q=%5C")).toBe(true);
     expect(isSafeInlineHref("<javascript:alert(1)>")).toBe(false);
     expect(isSafeInlineHref('https://example.com"onclick=alert(1)')).toBe(false);
 
@@ -128,6 +133,48 @@ describe("inline.ts 行内解析、安全链接校验、剥离与表格列分析
       { maxVisualWidth: 10, maxSampleRows: 2 },
     );
     expect(nowrap).toEqual([true, true, false, false, false]);
+
+    // 测试 alignments（右对齐数值列强制 nowrap）与 onlyWhenWideColumnExists（无超宽列时不锁定窄表）
+    expect(
+      computeNoWrapColumns(
+        ["日期", "状态", "金额（即便标题比较长）"],
+        [["2026-01", "正常", "100"]],
+        { maxVisualWidth: 10, alignments: ["left", "left", "right"] },
+      ),
+    ).toEqual([true, true, true]);
+
+    expect(
+      computeNoWrapColumns(
+        ["A", "B", "金额"],
+        [["1", "2", "3"]],
+        { maxVisualWidth: 14, alignments: ["left", "left", "right"], onlyWhenWideColumnExists: true },
+      ),
+    ).toEqual([false, false, false]);
+
+    expect(
+      computeNoWrapColumns(
+        ["状态", "说明", "金额"],
+        [["正常", "这是一段明显超过十四视觉宽度限制的长文本说明", "100"]],
+        { maxVisualWidth: 14, alignments: ["left", "left", "right"], onlyWhenWideColumnExists: true },
+      ),
+    ).toEqual([true, false, true]);
+
+    // 测试 alignments 长度不足及含 null / undefined 边界
+    expect(
+      computeNoWrapColumns(
+        ["短列", "宽列头超过十个字需要折行", "金额"],
+        [["正常", "很长的文本很长的文本", "100"]],
+        { maxVisualWidth: 10, alignments: ["right"] },
+      ),
+    ).toEqual([true, false, true]);
+
+    expect(
+      computeNoWrapColumns(
+        ["状态", "长标题超过了最大宽度限制", "金额（即便很长也强制不折行）"],
+        [["正常", "正文", "100"]],
+        { maxVisualWidth: 10, alignments: [null, undefined, "right"] },
+      ),
+    ).toEqual([true, false, true]);
   });
 });
 
