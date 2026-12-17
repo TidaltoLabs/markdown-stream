@@ -9,6 +9,8 @@ export interface InlineToken {
 export interface ParseInlineTokensOptions {
   /** 自定义链接安全性校验器（默认内置 `isSafeInlineHref` 拦截 `javascript:`/`data:`/`vbscript:` 等高危协议） */
   validateHref?: (href: string) => boolean;
+  /** 链接未通过校验时的降级策略：`"label"` 保留链接文本（默认），`"raw"` 保留原始 `[label](href)` 文本 */
+  unsafeLinkFallback?: "label" | "raw";
 }
 
 /** 紧缩宽表格列筛选输出 */
@@ -37,6 +39,8 @@ export interface NoWrapColumnsOptions {
   alignments?: ReadonlyArray<"left" | "center" | "right" | null | undefined>;
   /** 为 true 时仅当表中至少存在一列超宽列时才锁定短列，避免窄表全部锁死 */
   onlyWhenWideColumnExists?: boolean;
+  /** 为 true 时即使开启 `onlyWhenWideColumnExists` 且整表无超宽列，仍锁定右对齐（`"right"`）数值列防数字折断 */
+  alwaysNoWrapRightAligned?: boolean;
 }
 
 const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/u;
@@ -118,6 +122,7 @@ export function parseInlineTokens(
 ): InlineToken[] {
   if (!source) return [];
   const validateHref = options?.validateHref ?? isSafeInlineHref;
+  const unsafeFallback = options?.unsafeLinkFallback ?? "label";
   const tokens: InlineToken[] = [];
   let i = 0;
 
@@ -159,7 +164,7 @@ export function parseInlineTokens(
               href: rawHref,
             });
           } else {
-            pushText(tokens, label);
+            pushText(tokens, unsafeFallback === "raw" ? source.slice(i, end + 1) : label);
           }
           i = end + 1;
           continue;
@@ -301,6 +306,9 @@ export function computeNoWrapColumns(
   });
 
   if (options.onlyWhenWideColumnExists && !colMetrics.some((m) => m.exceedsWidth)) {
+    if (options.alwaysNoWrapRightAligned) {
+      return headers.map((_, colIdx) => options.alignments?.[colIdx] === "right");
+    }
     return headers.map(() => false);
   }
 

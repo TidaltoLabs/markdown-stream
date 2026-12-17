@@ -37,6 +37,12 @@ describe("inline.ts 行内解析、安全链接校验、剥离与表格列分析
       "https://en.wikipedia.org/wiki/Foo_(bar)",
     );
 
+    // 支持 unsafeLinkFallback='raw' 保留高危链接原始文本
+    const rawUnsafe = parseInlineTokens("前后 [点击](javascript:alert(1)) 结尾", {
+      unsafeLinkFallback: "raw",
+    });
+    expect(rawUnsafe).toEqual([{ type: "text", text: "前后 [点击](javascript:alert(1)) 结尾" }]);
+
     // 高危协议与混淆绕过应降级为纯文本，不产出 link token
     const xss = parseInlineTokens(
       "[js](javascript:alert(1)) [data](DATA:text/html,x) [ctrl](java\tscript:1) [rel](//evil.com) [bs](/\\evil) [empty]()",
@@ -150,6 +156,20 @@ describe("inline.ts 行内解析、安全链接校验、剥离与表格列分析
         { maxVisualWidth: 14, alignments: ["left", "left", "right"], onlyWhenWideColumnExists: true },
       ),
     ).toEqual([false, false, false]);
+
+    // 窄表无超宽列但开启 alwaysNoWrapRightAligned 时，右对齐数值列仍锁定不折行
+    expect(
+      computeNoWrapColumns(
+        ["A", "B", "金额"],
+        [["1", "2", "3"]],
+        {
+          maxVisualWidth: 14,
+          alignments: ["left", "left", "right"],
+          onlyWhenWideColumnExists: true,
+          alwaysNoWrapRightAligned: true,
+        },
+      ),
+    ).toEqual([false, false, true]);
 
     expect(
       computeNoWrapColumns(

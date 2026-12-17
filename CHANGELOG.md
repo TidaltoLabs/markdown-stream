@@ -9,6 +9,12 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.7.3] - 2026-12-18
+
+- `parseInlineTokens` 新增 `unsafeLinkFallback?: "label" | "raw"` 安全降级策略配置；
+- `computeNoWrapColumns` 新增 `alwaysNoWrapRightAligned?: boolean`，支持窄表右对齐数值列始终防折行；
+- 随 `markdown-kit` 全生态锁步统一升版至 `0.7.3`。
+
 ## [0.7.2] - 2026-12-17
 
 - `isSafeInlineHref` 补拦 `/%5c` 与 `%5c`（大小写不敏感）URL 编码反斜杠协议相对路径绕过；
