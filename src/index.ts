@@ -1,3 +1,11 @@
+export {
+  computeCompactColumns,
+  parseInlineTokens,
+  stripInlineMarkdown,
+  type CompactColumnsOptions,
+  type CompactColumnsResult,
+  type InlineToken,
+} from "./inline.js";
 export { createFenceRegistry, defineCustomFence } from "./fence-registry.js";
 export { fnv1aHash } from "./hash.js";
 export { parseFenceInfo } from "./info-parser.js";

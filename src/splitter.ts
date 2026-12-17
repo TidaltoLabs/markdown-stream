@@ -147,6 +147,7 @@ export function splitStreamingMarkdown(
   const registry = buildCombinedRegistry(options);
   const anchorMatchers = options.anchorMatchers ?? [];
   const extractTables = options.extractTables ?? false;
+  const splitParagraphs = options.splitParagraphs ?? false;
   const autoAlignNumericColumns = options.autoAlignNumericColumns ?? true;
   const numericCellPattern = options.numericCellPattern ?? DEFAULT_NUMERIC_CELL_PATTERN;
   const idHeaderPattern = options.idHeaderPattern ?? DEFAULT_ID_HEADER_PATTERN;
@@ -328,7 +329,17 @@ export function splitStreamingMarkdown(
       }
     }
 
-    // 4. 累积到当前普通 Markdown 文本段
+    // 4. 累积到当前普通 Markdown 文本段（可选按空行切分自然段）
+    if (
+      splitParagraphs &&
+      line.trim() === "" &&
+      mdLines.some((prev) => prev.trim() !== "")
+    ) {
+      flushMarkdown(i, false);
+      mdStartLine = i + 1;
+      i += 1;
+      continue;
+    }
     if (mdLines.length === 0) {
       mdStartLine = i;
     }

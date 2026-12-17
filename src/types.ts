@@ -181,6 +181,8 @@ export interface RemendOptions {
   trailingHalfLink?: boolean;
   /** 补全末行未配对的 `**` 粗体标记，默认 true */
   unclosedBold?: boolean;
+  /** 补全末行未配对的非列表单 `*` 斜体标记，默认 true */
+  unclosedItalic?: boolean;
   /** 补全末行未配对的 `~~` 删除线标记，默认 true */
   unclosedStrikethrough?: boolean;
   /** 补全末行未配对的非转义单反引号 `` ` ``，默认 true */
@@ -217,6 +219,8 @@ export interface SplitStreamingOptions {
   idHeaderPattern?: RegExp;
   /** 尾部修补配置，设为 false 则禁用 */
   remend?: false | RemendOptions;
+  /** 是否按空行拆分普通 Markdown 自然段（配合 LRU 缓存实现长文档 O(1) 流式更新，默认 false） */
+  splitParagraphs?: boolean;
 }
 
 /** 经管线渲染后的 Markdown 片段 */

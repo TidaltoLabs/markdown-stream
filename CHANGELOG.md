@@ -9,6 +9,11 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.7.0] - 2026-12-17
+
+- 增强 `remendStreamingMarkdown`（行内代码掩码防污染、安全单 `*` 斜体与嵌套半截链接）、`Splitter` `splitParagraphs` 模式、导出行内解析器（`parseInlineTokens`、`stripInlineMarkdown`、`computeCompactColumns`）与 `./chat` 对话流式助手。
+- 随 `markdown-kit` 全生态锁步统一升版至 `0.7.0`。
+
 ## [0.6.0] - 2026-12-15
 
 - 随 `markdown-kit` 全生态锁步统一升级版本号至 `0.6.0`（无接口破坏性变更）。
