@@ -9,6 +9,12 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.7.1] - 2026-12-17
+
+- `parseInlineTokens` 默认拦截 `javascript:` / `data:` / `vbscript:` 等危险协议并支持 URL 平衡括号匹配，同时允许自定义 `validateHref`；
+- 新增视觉宽单位防折行计算 `computeNoWrapColumns` 与 `pruneTableColumns` 别名；
+- 重构 `./chat` `createChatStreamParser` 为单趟管线解析，补齐默认内置栅栏注册并完整透传 `StreamingPipelineOptions`。
+
 ## [0.7.0] - 2026-12-17
 
 - 增强 `remendStreamingMarkdown`（行内代码掩码防污染、安全单 `*` 斜体与嵌套半截链接）、`Splitter` `splitParagraphs` 模式、导出行内解析器（`parseInlineTokens`、`stripInlineMarkdown`、`computeCompactColumns`）与 `./chat` 对话流式助手。

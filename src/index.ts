@@ -1,10 +1,15 @@
 export {
   computeCompactColumns,
+  computeNoWrapColumns,
+  isSafeInlineHref,
   parseInlineTokens,
+  pruneTableColumns,
   stripInlineMarkdown,
   type CompactColumnsOptions,
   type CompactColumnsResult,
   type InlineToken,
+  type NoWrapColumnsOptions,
+  type ParseInlineTokensOptions,
 } from "./inline.js";
 export { createFenceRegistry, defineCustomFence } from "./fence-registry.js";
 export { fnv1aHash } from "./hash.js";
@@ -14,6 +19,7 @@ export { remendStreamingMarkdown } from "./remend.js";
 export {
   DEFAULT_AGENT_ANCHOR_MATCHERS,
   DEFAULT_AGENT_FENCE_CLASSIFIERS,
+  mapSegmentToRich,
   parseRichStreamSegments,
 } from "./rich-segments.js";
 export { splitStreamingMarkdown } from "./splitter.js";

@@ -7,6 +7,7 @@ import type {
   RichCustomFenceSegment,
   RichStreamParseOptions,
   RichStreamSegment,
+  RenderedStreamSegment,
   SplitStreamingOptions,
   StreamSegment,
 } from "./types.js";
@@ -67,7 +68,10 @@ export const DEFAULT_AGENT_ANCHOR_MATCHERS: readonly AnchorMatcher[] = [
   },
 ];
 
-function mapSegmentToRich(seg: StreamSegment): RichStreamSegment {
+/**
+ * 将底层 `StreamSegment` / `RenderedStreamSegment` 无损映射为强语义 `RichStreamSegment`（供 `/chat` 单趟复用）。
+ */
+export function mapSegmentToRich(seg: StreamSegment | RenderedStreamSegment): RichStreamSegment {
   switch (seg.type) {
     case "markdown":
       return {
