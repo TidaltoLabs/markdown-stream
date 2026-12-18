@@ -9,6 +9,11 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.7.4] - 2026-12-18
+
+- 补齐 `"sideEffects": false` 声明并完成 `publint` 打包校验；
+- 随 `markdown-kit` 全生态锁步统一升版至 `0.7.4`。
+
 ## [0.7.3] - 2026-12-18
 
 - `parseInlineTokens` 新增 `unsafeLinkFallback?: "label" | "raw"` 安全降级策略配置；
