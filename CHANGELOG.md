@@ -9,6 +9,15 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.8.0] - 2026-12-19
+
+### 新增
+- 闭合表格段新增 LRU 派生缓存（`noWrapColumns` / 强类型 `InlineToken`），支持 `transformSettledSegment` 与 `cacheTableDerived`。
+
+### 优化与修复
+- 保持 `splitParagraphs` 默认值为 `false` 以 100% 向后兼容（长文档流式聊天场景请显式传 `splitParagraphs: true`）。
+- 重复内容段的自定义缓存命中时保留当前段 `key` 与 `range`，无附加分类器时避免重复 `fenceRegistry.clone()`。
+
 ## [0.7.4] - 2026-12-18
 
 - 补齐 `"sideEffects": false` 声明并完成 `publint` 打包校验；

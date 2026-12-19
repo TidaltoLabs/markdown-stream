@@ -49,9 +49,14 @@ function isFenceClose(line: string, open: OpenFenceMarker): boolean {
 }
 
 function buildCombinedRegistry(options: SplitStreamingOptions) {
+  const hasExtras = Boolean(options.fenceClassifiers && options.fenceClassifiers.length > 0);
+  if (options.fenceRegistry && !hasExtras) {
+    // 无附加分类器时直接复用共享注册表，避免每帧流式分块重复 clone()
+    return options.fenceRegistry;
+  }
   const base = options.fenceRegistry ? options.fenceRegistry.clone() : createFenceRegistry();
-  if (options.fenceClassifiers && options.fenceClassifiers.length > 0) {
-    base.registerAll(options.fenceClassifiers);
+  if (hasExtras) {
+    base.registerAll(options.fenceClassifiers!);
   }
   return base;
 }

@@ -73,12 +73,23 @@ export interface AnchorStreamSegment extends StreamSegmentBase {
   params: Record<string, string>;
 }
 
+import type { InlineToken } from "./inline.js";
+
+/** 闭合表格段的派生缓存（避免流式刷新期间重复行内分词与列宽计算） */
+export interface CachedTableDerivedMeta {
+  noWrapColumns: boolean[];
+  headerTokens: InlineToken[][];
+  rowTokens: InlineToken[][][];
+}
+
 /** 提取出的结构化 GFM 表格分段（供宿主组件接管排序、导出或分页） */
 export interface TableStreamSegment extends StreamSegmentBase {
   type: "table";
   headers: string[];
   alignments: TableAlign[];
   rows: string[][];
+  /** 当经由流式渲染管线处理且已闭合时附带的派生缓存 */
+  derived?: CachedTableDerivedMeta;
 }
 
 /** 增量分块器输出的统一分段联合类型 */
@@ -240,8 +251,12 @@ export type RenderedStreamSegment =
 export interface StreamingPipelineOptions extends Omit<SplitStreamingOptions, "isStreaming"> {
   /** 安全的 Markdown 转 HTML 回调（例如 md.render.bind(md)） */
   renderMarkdown: (source: string) => string;
-  /** 已闭合 Markdown 段的最大 LRU 缓存容量（默认 500，0 表示禁用缓存） */
+  /** 已闭合 Markdown/表格段的最大 LRU 缓存容量（默认 500，0 表示禁用缓存） */
   maxCacheSize?: number;
+  /** 是否对已闭合表格段预计算并 LRU 缓存行内分词与不换行宽列（默认 true） */
+  cacheTableDerived?: boolean;
+  /** 可选对已闭合非 Markdown 分段执行自定义派生变换并纳入缓存 */
+  transformSettledSegment?: (segment: StreamSegment) => RenderedStreamSegment;
 }
 
 /** 渲染管线运行统计信息 */
