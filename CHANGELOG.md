@@ -9,6 +9,10 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.8.1] - 2026-12-19
+
+- 全 14 仓锁步对齐 `v0.8.1`（无功能行为变更）。
+
 ## [0.8.0] - 2026-12-19
 
 ### 新增
