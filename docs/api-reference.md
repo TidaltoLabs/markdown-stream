@@ -1,6 +1,6 @@
 # markdown-stream 完整 API 与参数参考
 
-本文档列出 `@tidaltolabs/markdown-stream@0.2.0` 的全部函数、配置接口、默认规则与返回值结构。
+本文档列出 `@tidaltolabs/markdown-stream@0.8.1` 的全部函数、配置接口、默认规则与返回值结构（含 `./chat` 单趟缓存解析与 `computeNoWrapColumns`）。
 
 ---
 

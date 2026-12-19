@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-框架无关的 Markdown 流式增量分块、尾部语法防闪烁修补与**可扩展自定义围栏**渲染引擎（当前版本 `0.2.0`，**零第三方运行时依赖**），专为 AI Agent（SSE / WebSocket）长回答与实时预览场景打造。
+框架无关的 Markdown 流式增量分块、尾部语法防闪烁修补与**可扩展自定义围栏**渲染引擎（当前锁步版本 `0.8.1`，**零第三方运行时依赖**），专为 AI Agent（SSE / WebSocket）长回答与实时预览场景打造。
 
 ## 核心特性
 

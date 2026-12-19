@@ -1,6 +1,6 @@
 # markdown-stream 使用指南
 
-本指南介绍 `@tidaltolabs/markdown-stream`（`0.2.0`）的两种消费模式（无头 `parseRichStreamSegments` vs HTML 缓存 `createStreamingMarkdownPipeline`）与性能防闪烁调优建议。
+本指南介绍 `@tidaltolabs/markdown-stream`（`0.8.1`）的两种消费模式（无头 `parseRichStreamSegments` vs HTML 缓存 `createStreamingMarkdownPipeline`）与性能防闪烁调优建议。
 
 ---
 
