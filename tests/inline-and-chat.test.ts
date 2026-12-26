@@ -261,6 +261,21 @@ describe("@tidaltolabs/markdown-stream/chat 单趟聊天流式门面", () => {
     const replaced = parser.update("完整替换段落", false);
     expect(replaced.source).toBe("完整替换段落");
 
+    // CJK 标点紧接圈码/数字/汉字的流式半闭合与闭合解析
+    const cjkStream = parser.update("**建议关注：", true);
+    expect(cjkStream.segments[0]?.type).toBe("markdown");
+    if (cjkStream.segments[0]?.type === "markdown") {
+      expect(cjkStream.segments[0].renderSource).toBe("**建议关注：**");
+    }
+    expect(parseInlineTokens("**建议关注优先级：**① 重点人群").map((t) => `${t.type}:${t.text}`)).toEqual([
+      "bold:建议关注优先级：",
+      "text:① 重点人群",
+    ]);
+    expect(parseInlineTokens("*备注：*①").map((t) => `${t.type}:${t.text}`)).toEqual([
+      "italic:备注：",
+      "text:①",
+    ]);
+
     parser.reset();
     expect(parser.getStats().cacheSize).toBe(0);
 

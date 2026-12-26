@@ -1,4 +1,11 @@
 export {
+  cjkEmphasisPlugin,
+  isCjkEmphasisPunctuation,
+  type CjkEmphasisPluginOptions,
+  type MarkdownItInlineStateLike,
+  type MarkdownItLike,
+} from "./cjk-emphasis.js";
+export {
   computeCompactColumns,
   computeNoWrapColumns,
   isSafeInlineHref,

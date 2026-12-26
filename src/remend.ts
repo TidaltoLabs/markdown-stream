@@ -67,6 +67,18 @@ function countUnescapedMarkers(line: string, marker: string): number {
   return count;
 }
 
+/** 检测文本末尾是否为单个未转义 `*`（用于流式 `**标题：*` 避免多补成 `***`） */
+function endsWithUnescapedSingleAsterisk(line: string): boolean {
+  if (!line.endsWith("*")) return false;
+  const idx = line.length - 1;
+  if (idx > 0 && line[idx - 1] === "*") return false;
+  let backslashes = 0;
+  for (let k = idx - 1; k >= 0 && line[k] === "\\"; k -= 1) {
+    backslashes += 1;
+  }
+  return backslashes % 2 === 0;
+}
+
 /** 检测遮罩后文本中是否存在未配对的紧凑型单 `*` 斜体（跳过列表项 `* ` 与 `**` 粗体） */
 function hasUnclosedSingleAsterisk(line: string): boolean {
   let open = false;
@@ -177,7 +189,7 @@ export function remendStreamingMarkdown(raw: string, options: RemendOptions = {}
     lastLine += "`";
   }
   if (unclosedBold && countUnescapedMarkers(codeInfo.masked, "**") % 2 === 1) {
-    lastLine += "**";
+    lastLine += endsWithUnescapedSingleAsterisk(codeInfo.masked) ? "*" : "**";
   }
   if (unclosedItalic && hasUnclosedSingleAsterisk(codeInfo.masked)) {
     lastLine += "*";

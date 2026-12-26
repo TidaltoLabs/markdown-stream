@@ -1,17 +1,29 @@
 import type {
+  CjkEmphasisPluginOptions,
   FenceRegistry,
   FenceStreamSegment,
+  MarkdownItInlineStateLike,
+  MarkdownItLike,
   RenderedStreamSegment,
   RichStreamSegment,
   StreamingMarkdownPipeline,
 } from "../../src/index.js";
 import {
+  cjkEmphasisPlugin,
   createFenceRegistry,
   createStreamingMarkdownPipeline,
   defineCustomFence,
+  isCjkEmphasisPunctuation,
   parseRichStreamSegments,
   splitStreamingMarkdown,
 } from "../../src/index.js";
+
+const cjkOpts: CjkEmphasisPluginOptions = { enabled: true };
+void cjkOpts;
+void (undefined as unknown as MarkdownItLike);
+void (undefined as unknown as MarkdownItInlineStateLike);
+void cjkEmphasisPlugin;
+void isCjkEmphasisPunctuation;
 
 interface MermaidPayload {
   layout: string;

@@ -11,6 +11,11 @@ describe("remendStreamingMarkdown", () => {
 
   it("自动补全末行未闭合粗体、删除线、单反引号及暂隐半截链接与图片", () => {
     expect(remendStreamingMarkdown("核心结论：**增长明显")).toBe("核心结论：**增长明显**");
+    expect(remendStreamingMarkdown("**建议关注：")).toBe("**建议关注：**");
+    expect(remendStreamingMarkdown("**建议关注：*")).toBe("**建议关注：**");
+    expect(remendStreamingMarkdown(String.raw`**建议关注：\*`)).toBe(String.raw`**建议关注：\***`);
+    expect(remendStreamingMarkdown(String.raw`**建议关注：\\*`)).toBe(String.raw`**建议关注：\\**`);
+    expect(remendStreamingMarkdown("**建议关注：")).not.toBe("**建议关注：***");
     expect(remendStreamingMarkdown("对比 ~~旧口径")).toBe("对比 ~~旧口径~~");
     expect(remendStreamingMarkdown("字段名 `org_code")).toBe("字段名 `org_code`");
     expect(remendStreamingMarkdown("第一行已完\n详情见 [报表文档](https://example.com/a")).toBe(

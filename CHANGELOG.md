@@ -9,6 +9,17 @@ related:
 
 # CHANGELOG · @tidaltolabs/markdown-stream
 
+## [0.9.1] - 2026-12-26
+
+### 新增
+
+- 新增零运行时依赖同源插件 `cjkEmphasisPlugin`、`isCjkEmphasisPunctuation` 及结构化兼容类型 `CjkEmphasisPluginOptions`、`MarkdownItLike`、`MarkdownItInlineStateLike`（严格 O(n) 线性复杂度、零 `\u200B` 污染、内置数学/HTML/裸 URL 三道防误改护栏）。
+
+### 修复
+
+- 修复 `remendStreamingMarkdown` 对流式末尾恰好吐到闭合粗体首个星号（如 `**建议关注：*`）时多补成 `***` 的闪烁边界（兼容转义 `\*` 与 `\\*`）。
+- 新增 `tests/cjk-emphasis.test.ts` 并补充 CJK 流式半闭合、行内解析与契约类型测试（12 文件 / 30 测试，保持逐文件 100% 覆盖率）。
+
 ## [0.9.0] - 2026-12-23
 
 ### 变更
